@@ -1,4 +1,5 @@
 require:
+    - action-scheduler-work.php
     - attachment-size-audit.php
     - db-tail.php
     - invalid-acf-related-items.php

@@ -106,3 +106,19 @@ branch.
 
 Resizes oversized original JPEG, PNG, and WebP uploads while retaining backup
 files.
+
+## Queue operations
+
+### [action-scheduler-work.php](action-scheduler-work.php)
+
+`wp action-scheduler work [--batch-size=<size>] [--hooks=<hooks>] [--group=<group>] [--exclude-groups=<groups>] [--sleep=<seconds>] [--max-actions=<count>] [--max-runtime=<seconds>] [--memory-limit=<megabytes>] [--free-memory-on=<count>] [--stop-when-empty] [--force]`
+
+Continuously processes due Action Scheduler actions, waiting for new work when
+idle. Requires an active Action Scheduler installation with WP-CLI support.
+Intended for use under a process monitor. Supports graceful SIGTERM/SIGINT
+shutdown when PCNTL is available; stopping limits are checked between batches.
+Pass `--stop-when-empty` to exit when no due actions remain.
+
+```shell
+wp --require=tools/action-scheduler-work.php action-scheduler work --group=emails --sleep=1 --max-runtime=3600
+```
